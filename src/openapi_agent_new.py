@@ -8,8 +8,12 @@ import os
 from dotenv import load_dotenv
 
 load_dotenv()
+
 headers: dict[str,str] = {"Authorization": os.getenv("AUTH")}
-client = OpenAPIClientGenerator.from_file("/home/alex/work/bitrix-project/sphere2/specifications/task/openapi/openapi.yaml", "http://sphere.doc/api", headers=headers)
+spec_path: str = os.getenv("SPEC_PATH", "")
+base_url: str = os.getenv("BASE_URL", "")
+
+client = OpenAPIClientGenerator.from_file(spec_path, base_url, headers=headers)
 function_list = client.get_all_functions()
 llm = ChatOllama(model="qwen3:1.7b", temperature=0.8, reasoning=True)
 

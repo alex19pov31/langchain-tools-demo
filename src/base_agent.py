@@ -10,17 +10,16 @@ from tools.calc import add
 
 
 tools: List[BaseTool] = [
-    get_current_date,
-    get_day_of_week, 
-    add,
-    currency_rate,
-    HolidayCalendar(),
-    get_holiday_list
+    get_current_date, # запрос текущей даты
+    get_day_of_week,  # запрос текущего дня недели
+    currency_rate, # запрос курса валют
+    HolidayCalendar(), # запрос ближайшего гос. праздника
+    get_holiday_list # запрос списка гос. праздников
 ]
 llm = ChatOllama(
     model="qwen3:1.7b",
     temperature = 0.8,
-    reasoning = True
+    reasoning = True # вкл/откл размышления агента, c выключенным работает быстрее, но результат хуже
 ).bind_tools(tools)
 
 system_promt_str: str = "Ты моя система. Ответь на мой вопрос исходя из доступных для тебя инструментов. Используй цепочки вызовов если необходимо."
